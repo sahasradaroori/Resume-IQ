@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ // Premium Recruiter-Level AI Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <canvas id="particle-canvas"></canvas>
+    <div class="blob-container">
+        <div class="glow-blob blob-purple"></div>
+        <div class="glow-blob blob-blue"></div>
+        <div class="glow-blob blob-cyan"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar glass-card">
+            <div class="brand-zone">
+                <div class="brand-icon-wrapper">
+                    <i class="fa-solid fa-brain brand-logo-icon"></i>
+                </div>
+                <div class="brand-name-group">
+                    <h2>ResumeIQ</h2>
+                    <span class="badge-premium">Recruiter Core v2.5</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="panel-upload">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload & Parse</span>
+                </a>
+                <a href="#" class="nav-item" data-target="panel-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> <span>ATS Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-target="panel-keywords">
+                    <i class="fa-solid fa-tags"></i> <span>Keyword Match</span>
+                </a>
+                <a href="#" class="nav-item" data-target="panel-feedback">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Optimization</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-switch-wrapper">
+                    <i class="fa-solid fa-moon"></i>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="theme-slider"></span>
+                    </label>
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <p class="copyright-text">Secured Recruiter Sandbox</p>
+            </div>
+        </aside>
+
+        <main class="content-container">
+            <header class="top-bar glass-card">
+                <div class="header-meta">
+                    <h1 id="dynamic-greeting">Parsing Environment Offline</h1>
+                    <p id="live-timestamp">System Idle</p>
+                </div>
+                <div class="header-actions">
+                    <button id="voice-assistant-btn" class="action-btn-secondary" title="Activate Interactive Voice Synthesis">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </button>
+                    <button id="export-report-btn" class="action-btn-primary disabled" disabled>
+                        <i class="fa-solid fa-file-arrow-down"></i> Export Intelligence Report
+                    </button>
+                </div>
+            </header>
+
+            <div class="panel-viewport">
+                
+                <section id="panel-upload" class="workspace-panel active">
+                    <div class="upload-grid">
+                        <div class="upload-zone-wrapper glass-card">
+                            <div id="drop-zone" class="drop-zone-area">
+                                <input type="file" id="file-input" accept=".pdf" hidden>
+                                <div class="drop-zone-content">
+                                    <div class="radar-scan-container">
+                                        <i class="fa-solid fa-file-pdf file-radar-icon"></i>
+                                        <div class="pulse-ring"></div>
+                                    </div>
+                                    <h3>Drag & drop your engineering resume here</h3>
+                                    <p>Supports authenticated PDF documents up to 15MB</p>
+                                    <button class="browse-btn" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                                </div>
+                            </div>
+                            <div id="upload-progress-container" class="upload-progress-box hidden">
+                                <div class="progress-meta">
+                                    <span id="upload-status-text"><i class="fa-solid fa-circle-notch fa-spin"></i> Initializing Tokenized PDF Stream...</span>
+                                    <span id="upload-percentage">0%</span>
+                                </div>
+                                <div class="progress-track"><div id="upload-progress-bar" class="progress-fill"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="history-zone glass-card">
+                            <div class="panel-sub-header">
+                                <h3><i class="fa-solid fa-clock-rotate-left"></i> Analytical Cache Memory</h3>
+                                <button id="clear-cache-btn" class="text-link-btn">Wipe Storage</button>
+                            </div>
+                            <div id="history-list-container" class="history-list-wrapper">
+                                <div class="empty-state-text">No prior telemetry footprints compiled inside current memory array.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="jd-matching-container glass-card">
+                        <div class="jd-header">
+                            <div class="jd-title-group">
+                                <i class="fa-solid fa-briefcase jd-icon"></i>
+                                <div>
+                                    <h3>Target Job Description Mapping</h3>
+                                    <p>Paste target job requirements below to evaluate semantic overlap and competitive metrics.</p>
+                                </div>
+                            </div>
+                            <div class="jd-match-badge hidden" id="jd-score-badge">
+                                <span class="badge-label">Semantic Match Vector:</span>
+                                <span class="badge-val" id="jd-percentage-val">0%</span>
+                            </div>
+                        </div>
+                        <textarea id="jd-input" placeholder="Paste target vacancy criteria, required frameworks, cloud constraints, and key responsibilities here..."></textarea>
+                    </div>
+                </section>
+
+                <section id="panel-dashboard" class="workspace-panel">
+                    <div class="metrics-summary-row">
+                        <div class="metric-summary-card glass-card">
+                            <div class="circular-meter-box">
+                                <svg class="svg-radial" viewBox="0 0 100 100">
+                                    <circle class="radial-track" cx="50" cy="50" r="40"></circle>
+                                    <circle id="ats-radial-fill" class="radial-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                </svg>
+                                <div class="meter-text">
+                                    <h2 id="ats-score-counter">0</h2>
+                                    <span>ATS Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-cards-stack">
+                            <div class="summary-mini-card glass-card">
+                                <div class="mini-meta">
+                                    <span>Identified Core Competencies</span>
+                                    <h3 id="meta-skills-count">--</h3>
+                                </div>
+                                <i class="fa-solid fa-cubes card-icon-purple"></i>
+                            </div>
+                            <div class="summary-mini-card glass-card">
+                                <div class="mini-meta">
+                                    <span>Profile Structural Health</span>
+                                    <h3 id="meta-health-status">Pending</h3>
+                                </div>
+                                <i class="fa-solid fa-heart-pulse card-icon-cyan"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-chart-grid">
+                        <div class="chart-card glass-card">
+                            <h3>Section Strength Weight Analysis</h3>
+                            <div class="chart-wrapper"><canvas id="sectionStrengthChart"></canvas></div>
+                        </div>
+                        <div class="chart-card glass-card">
+                            <h3>Skill Cluster Vectors</h3>
+                            <div class="chart-wrapper"><canvas id="skillsDistributionChart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="panel-keywords" class="workspace-panel">
+                    <div class="keyword-analytics-layout glass-card">
+                        <div class="keyword-header-bar">
+                            <h3>Identified System Clusters vs Recruiter Targeted Vectors</h3>
+                            <p>Green badges show verified keywords; red badges show detected missing items needed to clear system screening algorithms.</p>
+                        </div>
+                        <div class="keyword-comparison-matrix">
+                            <div class="keyword-column">
+                                <h4><i class="fa-solid fa-circle-check text-success"></i> Extracted Core Competencies</h4>
+                                <div id="extracted-tags-pool" class="tags-pool-wrapper"></div>
+                            </div>
+                            <div class="keyword-column">
+                                <h4><i class="fa-solid fa-circle-xmark text-danger"></i> Missing Keyword Overlaps</h4>
+                                <div id="missing-tags-pool" class="tags-pool-wrapper"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="panel-feedback" class="workspace-panel">
+                    <div class="ai-console-layout">
+                        <div class="ai-chat-interface glass-card">
+                            <div class="chat-header">
+                                <i class="fa-solid fa-robot chat-avatar"></i>
+                                <div>
+                                    <h3>ResumeIQ AI Consultant</h3>
+                                    <span class="status-indicator">Online Matrix Active</span>
+                                </div>
+                            </div>
+                            <div id="chat-messages-container" class="chat-viewport">
+                                <div class="message ai-message">System parsed and ready for contextual prompts. Ask me to draft structural fixes or frame code implementations based on your history.</div>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chat-user-input" placeholder="Ask AI Assistant to optimize code lines or rewrite profile elements...">
+                                <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="ai-critique-stack">
+                            <div class="critique-card glass-card">
+                                <h4><i class="fa-solid fa-bolt text-warning"></i> ATS Structuring Corrections</h4>
+                                <ul id="feedback-list-formatting" class="critique-list"></ul>
+                            </div>
+                            <div class="critique-card glass-card">
+                                <h4><i class="fa-solid fa-arrow-trend-up text-success"></i> Quantitative Impact Recommendations</h4>
+                                <ul id="feedback-list-impact" class="critique-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <div id="global-toast-layer" class="toast-layer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script>
+        // Bind pdfjsLib global scope configurations explicitly before core script execution triggers
+        window['pdfjs-dist/build/pdf'] = globalThis['pdfjs-dist/build/pdf'];
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
